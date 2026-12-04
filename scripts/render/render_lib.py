@@ -2,6 +2,7 @@
 import sys as _sys, os as _os
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 from caba_paths import DATA as _DATA, MANIFESTS as _MAN, RAW as _RAW  # noqa: E402
+from fetch_data import local as _local_data_path
 import json, os, re, ast, glob, math
 import pandas as pd, pyarrow.parquet as pq
 H = str(_DATA) + "/"
@@ -48,5 +49,5 @@ def item_files(slug):
         p = f["path"]
         if "card" in role or "SPLIT" in role or p.endswith("README.md") or "/_card/" in p:
             continue
-        out.append(p)
+        out.append(str(_local_data_path(p)))
     return out

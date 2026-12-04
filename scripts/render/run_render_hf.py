@@ -7,6 +7,7 @@ import os, sys, random, statistics, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from render_loaders_hf import *
 OUT = H + "rendered/"
+os.makedirs(OUT, exist_ok=True)
 SLUGS = sys.argv[1:] or sorted(LOADERS)
 rows = []
 for slug in SLUGS:
